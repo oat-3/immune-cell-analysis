@@ -224,6 +224,10 @@ def part4_tab():
         f"**{len(baseline)} samples** from **{baseline['subject_id'].nunique()} subjects**."
     )
 
+    st.subheader(f"Baseline samples ({len(baseline)})")
+    st.dataframe(baseline, hide_index=True, width="stretch", height=300)
+
+    st.subheader("Breakdown of baseline samples")
     titles = {
         "samples_per_project": "Samples per project",
         "subjects_by_response": "Subjects by response",
@@ -248,9 +252,6 @@ def part4_tab():
         f"Raw b_cell counts across all sample types and treatments (n = {n_b} samples). "
         "Note: this uses a wider filter than the subset above."
     )
-
-    with st.expander(f"Baseline samples ({len(baseline)})"):
-        st.dataframe(baseline, hide_index=True, width="stretch")
 
 
 # ---------------------------------------------------------------------------
